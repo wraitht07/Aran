@@ -1,0 +1,31 @@
+{
+  "CASE-FIR-104-2026": {
+    "bound_at": "2026-12-27T05:45:58Z",
+    "case_id": "CASE-FIR-104-2026",
+    "case_tags": [
+      "FIR_104_2026"
+    ],
+    "evidence_ids": [
+      "CDR-0004",
+      "CDR-0005",
+      "CDR-0006",
+      "CDR-0007",
+      "IPDR-0002",
+      "IPDR-0003",
+      "IPDR-0004",
+      "IPDR-0005",
+      "CAF-0002",
+      "CAF-0003",
+      "CAF-0004",
+      "CAF-0005",
+      "CAF-0006",
+      "CAF-0007"
+    ],
+    "hashes": {
+      "CAF": "a15f0887740174cea950a6fe704c699171fa95f07df13cc0c614d24fd5a0ab31",
+      "CDR": "503d57ba05190f959cf66ac51c0c51f22974cbf08e7d852d9c7fc4619bb80635",
+      "IPDR": "092be0cf360d4d86ae5ea1400c67835803ab627b5b539e3a8d9b31f410ed1ea0"
+    },
+    "note": "IPDR and CAF mock CSVs have no Case_Tag column; valid rows are bound to each case as shared sample sources without identity conclusions."
+  }
+}

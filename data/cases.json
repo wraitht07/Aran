@@ -1,0 +1,23 @@
+{
+  "active_case_id": "CASE-FIR-104-2026",
+  "cases": {
+    "CASE-FIR-104-2026": {
+      "assigned_io": "USR-IO-01",
+      "case_id": "CASE-FIR-104-2026",
+      "case_tags": [
+        "FIR_104_2026"
+      ],
+      "created_at": "2026-12-27T05:45:58+00:00",
+      "created_by": "USR-ADMIN-01",
+      "description": "Local demonstration case bound to the supplied mock CDR/IPDR/CAF samples.",
+      "fir_number": "FIR_104_2026",
+      "focus_phone": null,
+      "folder_ref": "CASE_FOLDER_FIR_104_2026",
+      "reopen_count": 0,
+      "reopen_history": [],
+      "status": "open",
+      "title": "Sample cybercrime investigation (FIR_104_2026)",
+      "updated_at": "2026-12-27T05:45:58+00:00"
+    }
+  }
+}

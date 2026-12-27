@@ -1,0 +1,7 @@
+Mobile_Number,Subscriber_Name,Father_Name,Address,ID_Proof_Type,ID_Last4,Activation_Date,Operator,Circle,Status
+9840911223,Karthikeyan S,Subramanian R,"No 14, Anna Nagar 3rd Street, Chennai 600040",Aadhaar,8821,2026-11-02,Bharti Airtel Ltd,Tamil Nadu,ACTIVE
+9176544321,Meenakshi Sundaram,Sundaram P,"Plot 8, KK Nagar, Madurai 625020",Voter_ID,4410,2025-06-19,Reliance Jio Infocomm Ltd,Tamil Nadu,ACTIVE
+9444012345,Ramesh Kumar,Venkatesh K,"22 Gandhi Road, Tambaram, Chennai 600045",Aadhaar,1109,2021-03-14,BSNL Mobile,Tamil Nadu,ACTIVE
+98409XXXXX,UNREADABLE_SMUDGE,UNKNOWN,"Smudged scan - partially illegible",Aadhaar,XXXX,2026-10-11,Bharti Airtel Ltd,Tamil Nadu,SUSPENDED
+9003099887,Prakash Raj,Natarajan M,"19 Cross Cut Road, Coimbatore 641012",PAN,992A,2024-08-22,Vodafone Idea Ltd,Tamil Nadu,ACTIVE
+9840911223,Karthikeyan S (DUPLICATE_CONFLICT),Subramanian R,"Old Address - Salem 636001",Aadhaar,8821,2026-11-02,Reliance Jio Infocomm Ltd,Tamil Nadu,CONFLICT_ISP

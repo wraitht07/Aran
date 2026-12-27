@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARAN — Investigative Workbench</title>
+<meta name="description" content="ARAN (அரண்) — offline-first, case-aware investigative co-work system. Prototype: all agent execution is simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SVG DEFS: original ARAN fortress-shield logo ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="aran-logo" viewBox="0 0 64 64">
+      <!-- circuit pathways + nodes -->
+      <path d="M32 6 L32 18 M14 30 L24 30 L32 22 M50 30 L40 30 L32 22 M14 46 L26 46 M50 46 L38 46" fill="none" stroke="#628DB8" stroke-width="1.4"/>
+      <circle cx="14" cy="30" r="2.4" fill="#628DB8"/><circle cx="50" cy="30" r="2.4" fill="#628DB8"/>
+      <circle cx="14" cy="46" r="2.4" fill="#628DB8"/><circle cx="50" cy="46" r="2.4" fill="#628DB8"/>
+      <!-- crenellated fortress crown -->
+      <path d="M14 20 v-6 h7 v4 h4 v-4 h6 v4 h4 v-4 h7 v6 z" fill="#D4AF37"/>
+      <!-- shield -->
+      <path d="M12 22 h40 v14 c0 12 -9 20 -20 24 C21 56 12 48 12 36 z" fill="#0B192C" stroke="#D4AF37" stroke-width="2"/>
+      <!-- three gate bars: Evidence / Action / Result -->
+      <rect x="20" y="30" width="24" height="3.4" rx="1" fill="#D4AF37"/>
+      <rect x="20" y="37" width="24" height="3.4" rx="1" fill="#D4AF37"/>
+      <rect x="20" y="44" width="24" height="3.4" rx="1" fill="#D4AF37"/>
+    </symbol>
+    <symbol id="agent-mark" viewBox="0 0 24 24">
+      <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+      <rect x="8" y="10" width="8" height="2" rx="1" fill="#D4AF37"/><rect x="8" y="14" width="8" height="2" rx="1" fill="#D4AF37"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginScreen" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg class="logo-lg" aria-hidden="true"><use href="#aran-logo"/></svg>
+      <div><h1 id="loginTitle">ARAN <span class="tamil">அரண்</span></h1>
+      <p class="login-sub">INVESTIGATIVE WORKBENCH</p></div>
+    </div>
+    <p class="login-note">Offline-first, case-aware investigative co-work. <strong>Prototype:</strong> no real police-system access; agent execution is simulated.</p>
+    <form id="loginForm">
+      <label>Demo account
+        <select id="loginAccount" required>
+          <option value="io">Investigating Officer — IO-01 · R. Anitha (demo)</option>
+          <option value="io2">Investigating Officer — IO-02 · K. Selvam (demo)</option>
+          <option value="admin">Administrator — ADMIN-01 · S. Meera (demo)</option>
+        </select>
+      </label>
+      <label>Password (demo only)
+        <input id="loginPassword" type="password" value="demo" autocomplete="current-password">
+        <span class="hint">Any value works in this prototype. Never enter a real password.</span>
+      </label>
+      <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+      <p class="login-foot">No public sign-up. Accounts are created by an Admin only. Synthetic demo data only.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app" hidden>
+<header class="topbar">
+  <div class="brand">
+    <button id="collapseLeft" class="icon-btn" aria-label="Collapse case navigation" aria-expanded="true">☰</button>
+    <svg class="logo" aria-hidden="true"><use href="#aran-logo"/></svg>
+    <div class="brand-text"><strong>ARAN <span class="tamil">அரண்</span></strong><span>INVESTIGATIVE WORKBENCH</span></div>
+  </div>
+  <div class="top-right">
+    <span class="status-pill" title="Local-first prototype — no network calls"><span class="dot ok"></span> Local · Offline-ready</span>
+    <span id="istClock" class="mono" aria-label="Current IST time">--:--:-- IST</span>
+    <button id="notifBtn" class="icon-btn" aria-label="Notifications" aria-haspopup="true">🔔<span id="notifBadge" class="badge">3</span></button>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle light / dark theme">◐</button>
+    <div class="profile-wrap">
+      <button id="profileBtn" class="profile-btn" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar" id="avatarInit">RA</span>
+        <span class="role-ind" id="roleInd">IO</span>
+      </button>
+      <div id="profileMenu" class="menu" role="menu" hidden>
+        <div class="menu-head"><strong id="menuUser">R. Anitha</strong><span id="menuRole">Investigating Officer · IO-01</span></div>
+        <button data-menu="profile" role="menuitem">Profile</button>
+        <button data-menu="settings" role="menuitem">Settings</button>
+        <button data-menu="logout" role="menuitem">Log out</button>
+      </div>
+    </div>
+  </div>
+  <div id="notifPanel" class="notif-panel" hidden role="region" aria-label="Notifications"></div>
+</header>
+
+<div class="layout" id="layout">
+  <!-- LEFT: case navigation -->
+  <aside id="leftPane" aria-label="Case workspace">
+    <div class="pane-head">
+      <h2>CASE WORKSPACE</h2>
+      <button id="collapseLeft2" class="icon-btn sm" aria-label="Collapse pane">«</button>
+    </div>
+    <div class="pane-body">
+      <label class="search"><span aria-hidden="true">⌕</span>
+        <input id="caseSearch" type="search" placeholder="Search cases… (ID, title, IO)" aria-label="Search cases">
+      </label>
+      <label class="sr-only" for="caseStatusFilter">Filter cases by status</label>
+      <select id="caseStatusFilter" aria-label="Filter cases by status" style="width:100%;margin-bottom:10px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--input);font-size:12px">
+        <option value="all">All statuses</option><option value="ongoing">Ongoing</option>
+        <option value="pending">Pending</option><option value="completed">Completed</option>
+      </select>
+      <button id="createCaseBtn" class="btn btn-outline btn-block">+ Create Case</button>
+      <div id="caseGroups"></div>
+      <p class="empty-note" id="caseEmpty" hidden>No cases match. Try a different search.</p>
+    </div>
+  </aside>
+
+  <!-- CENTRE -->
+  <main id="centrePane" aria-label="Investigative workspace">
+    <div id="centreHead"></div>
+    <div class="tabs" role="tablist" aria-label="Case workspace tabs">
+      <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+      <button role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" data-tab="evidence" tabindex="-1">Evidence <span class="sim-tag">SIM</span></button>
+      <button role="tab" id="tab-analysis" aria-controls="panel-analysis" aria-selected="false" data-tab="analysis" tabindex="-1">Analysis</button>
+      <button role="tab" id="tab-documents" aria-controls="panel-documents" aria-selected="false" data-tab="documents" tabindex="-1">Documents</button>
+      <button role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" data-tab="activity" tabindex="-1">Activity</button>
+    </div>
+    <div class="tab-panels">
+      <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"></section>
+      <section role="tabpanel" id="panel-evidence" aria-labelledby="tab-evidence" hidden></section>
+      <section role="tabpanel" id="panel-analysis" aria-labelledby="tab-analysis" hidden></section>
+      <section role="tabpanel" id="panel-documents" aria-labelledby="tab-documents" hidden></section>
+      <section role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden></section>
+    </div>
+    <div id="adminView" hidden></div>
+  </main>
+
+  <!-- RIGHT: agent -->
+  <aside id="rightPane" aria-label="ARAN agent">
+    <div class="pane-head agent-head">
+      <svg class="agent-icon" aria-hidden="true"><use href="#agent-mark"/></svg>
+      <h2>ARAN AGENT</h2><span class="sim-tag">SIMULATED</span>
+      <button id="collapseRight" class="icon-btn sm" aria-label="Collapse agent panel" aria-expanded="true">»</button>
+    </div>
+    <div class="agent-ctx mono" id="agentCtx">No case selected</div>
+    <div class="pane-body agent-body">
+      <div class="quick-actions" role="group" aria-label="Primary agent actions">
+        <button data-action="execute" class="qa">▶ Execute a task</button>
+        <button data-action="notice" class="qa">✎ Draft a notice</button>
+        <button data-action="summarise" class="qa">⌕ Summarise / find related evidence</button>
+      </div>
+      <div id="agentFlow" aria-live="polite"></div>
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+      <div id="traceWrap"></div>
+      <details id="memoryDetails">
+        <summary>Memory · <span id="memoryCase">case-isolated</span></summary>
+        <div id="memoryBody"></div>
+      </details>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <label class="sr-only" for="chatInput">Message ARAN agent</label>
+      <input id="chatInput" placeholder="Ask ARAN… e.g. Who called 9444012345 most?" autocomplete="off">
+      <button class="btn btn-gold" type="submit">Send</button>
+    </form>
+  </aside>
+</div>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button data-mobile="cases">Cases</button>
+  <button data-mobile="workspace" class="active">Workspace</button>
+  <button data-mobile="agent">Agent</button>
+</nav>
+</div>
+
+<!-- DIALOGS -->
+<dialog id="createDialog" aria-labelledby="createTitle">
+  <form method="dialog" id="createForm">
+    <h3 id="createTitle">Create Case</h3>
+    <label>Case title<input id="newCaseTitle" required placeholder="e.g. Online fraud — UPI mule ring"></label>
+    <label>Case type
+      <select id="newCaseType"><option>Cyber fraud</option><option>Identity theft</option><option>Online harassment</option><option>Data breach</option></select></label>
+    <label>Assigned IO<select id="newCaseIO"><option>R. Anitha (IO-01)</option><option>K. Selvam (IO-02)</option></select></label>
+    <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button type="submit" class="btn btn-gold" id="createConfirm" value="default">Create case</button></div>
+  </form>
+</dialog>
+
+<dialog id="previewDialog" aria-labelledby="previewTitle">
+  <h3 id="previewTitle">Preview</h3>
+  <div id="previewBody"></div>
+  <div class="dialog-actions"><button class="btn btn-outline" onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<dialog id="gateDialog" aria-labelledby="gateTitle">
+  <h3 id="gateTitle">Gate</h3>
+  <div id="gateBody"></div>
+  <div class="dialog-actions"><button class="btn btn-outline" onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<dialog id="profileDialog" aria-labelledby="profileTitle">
+  <h3 id="profileTitle">Profile &amp; Settings</h3>
+  <div id="profileBody"></div>
+  <div class="dialog-actions"><button class="btn btn-outline" onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<input type="file" id="folderInput" webkitdirectory multiple hidden aria-label="Select case evidence folder">
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="mock-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

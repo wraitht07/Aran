@@ -1,0 +1,31 @@
+{
+  "CASE-FIR-104-2026": {
+    "CAF": {
+      "case_id": "CASE-FIR-104-2026",
+      "file_size": 966,
+      "imported_at": "2026-12-27T05:45:58Z",
+      "original_filename": "CAF.csv",
+      "relative_path": "data/samples/CAF.csv",
+      "sha256": "a15f0887740174cea950a6fe704c699171fa95f07df13cc0c614d24fd5a0ab31",
+      "source_modified_since_binding": false
+    },
+    "CDR": {
+      "case_id": "CASE-FIR-104-2026",
+      "file_size": 1035,
+      "imported_at": "2026-12-27T05:45:58Z",
+      "original_filename": "CDR.csv",
+      "relative_path": "data/samples/CDR.csv",
+      "sha256": "503d57ba05190f959cf66ac51c0c51f22974cbf08e7d852d9c7fc4619bb80635",
+      "source_modified_since_binding": false
+    },
+    "IPDR": {
+      "case_id": "CASE-FIR-104-2026",
+      "file_size": 888,
+      "imported_at": "2026-12-27T05:45:58Z",
+      "original_filename": "IPDR.csv",
+      "relative_path": "data/samples/IPDR.csv",
+      "sha256": "092be0cf360d4d86ae5ea1400c67835803ab627b5b539e3a8d9b31f410ed1ea0",
+      "source_modified_since_binding": false
+    }
+  }
+}
