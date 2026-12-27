@@ -161,6 +161,50 @@ pytest -q
 
 Shared identifiers support candidate correlation; they do not prove identity or culpability. All sample records and users are synthetic. JSON files are prototype storage, not a production database.
 
+## Future Scope: Local LLM Deployment
+
+Aran is designed for eventual deployment in police-office environments with limited and mixed hardware configurations.
+
+### Recommended initial model candidate
+
+- **Model:** Google Gemma 4 E4B Instruct
+- **Model identifier:** `google/gemma-4-E4B-it`
+- **Model licence:** Apache 2.0
+- **Context window:** 128K tokens
+- **Primary purpose:** Natural-language understanding, structured tool calling, task planning and officer-facing explanations.
+- **Proposed inference:** Quantized local deployment using a compatible inference runtime such as llama.cpp or Ollama.
+
+### Alternative candidates
+
+- IBM Granite 4.2 3B — Apache 2.0.
+- Mistral Ministral 3 3B — Apache 2.0.
+- Google Gemma 4 E2B — Apache 2.0, for more constrained hardware.
+
+### Proposed deployment approach
+
+A locally hosted inference service will allow authorized workstations to use the model within the police-office network without depending on external AI APIs.
+
+The model will operate through Aran's bounded orchestration layer. It will not receive unrestricted access to case files, operating-system commands or external services.
+
+### Execution and safety
+
+- Tool calls will be restricted to an explicit backend allowlist.
+- Tool arguments will undergo schema and permission validation.
+- Three deterministic gates will remain independent of model decisions.
+- Low-risk operations may execute within approved permissions.
+- Consequential operations will require Investigating Officer review.
+- Model outputs will be checked against retrieved evidence before being presented as factual results.
+
+### Multilingual future scope
+
+Tamil, English and mixed-language Tamil+English  interactions will be evaluated separately for language understanding, evidence retrieval, structured tool calling and response quality before deployment claims are made.
+
+### Status
+
+**Planned — not currently integrated or benchmarked.**
+
+Model selection and hardware requirements are provisional and subject to testing on representative police-office workstations, operational workloads and approved deployment conditions.
+
 ## Full technical documentation
 
 See [DOCUMENTATION.md](DOCUMENTATION.md) for the architecture, all diagrams, requirement mapping, gate behaviour, memory isolation, workflows and limitations.
