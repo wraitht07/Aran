@@ -65,7 +65,7 @@ The main application services are:
 - `episodic_memory.py` and `evidence_memory.py`: separate case context stores;
 - `activity_log.py`: case-scoped event history.
 
-## 4. Samagra, ZeroDrift and Aran responsibilities
+## 4.Aran responsibilities
 
 ```mermaid
 flowchart LR
@@ -74,12 +74,12 @@ flowchart LR
         AUTH["IO and Admin permissions"]
         DOC["Draft and review interface"]
     end
-    subgraph SAM["Samagra evidence foundation"]
+    subgraph SAM["Evidence foundation"]
         VAL["Gate 1 evidence validation"]
         BIND["Case binding"]
         RET["Source-aware retrieval"]
     end
-    subgraph ZD["ZeroDrift execution foundation"]
+    subgraph ZD["Execution foundation"]
         PLAN["Deterministic intent and plan"]
         AUTHG["Gate 2 authorization"]
         CLOSE["Gate 3 output validation"]
